@@ -66,13 +66,13 @@ I keep coming back to networks: how things relate often says more than the thing
 
 | Project | What it does | Stack |
 | --- | --- | --- |
-| [**Sleeve & Shelf**](https://github.com/mark-me/sleeve-shelf) | Organises a vinyl collection across physical shelves by musical kinship, artist era and shelf space, synced with Discogs and with a phased product roadmap | Python · Flask · DuckDB · Cytoscape.js · Docker |
+| [**Sleeve & Shelf**](https://github.com/mark-me/sleeve-shelf) | Organises a vinyl collection across physical shelves by musical kinship, artist era and shelf space, synced with Discogs; take a photo of a sleeve and it tells you where the album goes back | Python · Flask · DuckDB · OpenCV · Cytoscape.js · Docker |
 | [**network-wiki**](https://github.com/mark-me/network-wiki) | Python package that turns a graph into an interactive HTML page where every node and edge has its own wiki | Python · igraph · vis.js · Jinja2 · Flask |
-| [**Mixtape Society**](https://github.com/mark-me/mixtape-society) | Self-hosted web app to create, share and play mixtapes from your own music library | Flask · Docker · PWA |
-| [**Mnemosynce**](https://github.com/mark-me/mnemosynce) | Backup orchestrator for Linux home servers: rsync snapshots, retention and a web dashboard | Python · rsync · APScheduler · Docker |
+| [**Mixtape Society**](https://github.com/mark-me/mixtape-society) | Self-hosted web app to create, share and play mixtapes from your own music library, with a player other sites can embed | Flask · Docker · PWA |
+| [**Mnemosynce**](https://github.com/mark-me/mnemosynce) | Backup orchestrator for Linux home servers: rsync snapshots, retention, pre-backup commands such as database dumps, and a web dashboard | Python · rsync · APScheduler · Docker |
 | [**Music Explorer**](https://github.com/mark-me/music-explorer) | Helps you rediscover your Discogs collection with random picks from what you own, fed by an ETL pipeline that also derives an artist network | Python · Polars · DuckDB · Flask · Celery · igraph |
 
-Mixtape Society, Mnemosynce and Sleeve & Shelf run on my own home server, declared as code in NixOS: flakes, mirrored ZFS, encrypted secrets and automatic updates, with about 25 Docker services reachable privately via Tailscale. Mixtape Society and Sleeve & Shelf also get a separate test environment.
+Mixtape Society, Mnemosynce and Sleeve & Shelf run on my own home server, declared as code in NixOS: flakes, mirrored ZFS, encrypted secrets checked by Gitleaks on every push, and automatic updates, with about 25 Docker services reachable privately via Tailscale. Mixtape Society and Sleeve & Shelf also get a separate test environment.
 
 Sleeve & Shelf and Mixtape Society treat security as a release gate: Trivy scans their dependencies and published container image on every pull request and on a schedule, and a HIGH or CRITICAL vulnerability with a fix fails the build. Both ship versioned releases with a changelog and carry their user guide inside the app.
 
